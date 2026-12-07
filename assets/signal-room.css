@@ -161,7 +161,7 @@ html[data-sr="paper"] :focus-visible{outline-color:var(--sr-signal-deep)}
   html[data-sr-page="work-with-me"] .hero-bg::after{background-image:url(../img/frdt/duo-community.webp)}
   html[data-sr-page="about"] .hero-bg::after,html[data-sr-page="shop"] .hero-bg::after{background-image:url(../img/frdt/sr-field-a.svg)}
   html[data-sr-page="frameworks"] .hero-bg::after,html[data-sr-page="workshops"] .hero-bg::after{background-image:url(../img/frdt/sr-field-b.svg)}
-  html[data-sr-page="ppc-management"] .hero-bg::after,html[data-sr-page="prompt-pack"] .hero-bg::after{background-image:url(../img/frdt/sr-field-c.svg)}
+  html[data-sr-page="ppc-management"] .hero-bg::after,html[data-sr-page="prompt-pack"] .hero-bg::after,html[data-sr-page="lead-gen-operator-kit"] .hero-bg::after{background-image:url(../img/frdt/sr-field-c.svg)}
 }
 @media (min-width:860px) and (max-width:1179px){
   html[data-sr-art="photo"] .hero-bg::after{width:42%}
