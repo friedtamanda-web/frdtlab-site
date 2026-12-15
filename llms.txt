@@ -19,6 +19,7 @@
 - [Field note: Agentic marketing explained: how AI agents actually work](https://frdtlab.com/agentic-marketing): AI agents that pursue a goal inside limits you set: the loop, the jobs, and a supervised first pilot.
 - [Field note: Bolted on vs. built through](https://frdtlab.com/field-note-bolted-on-vs-built-through): Bad AI implementation bolts a tool onto every silo; integrated marketing wires one signal system.
 - [Field note: The PPC shift: built beneath the surface](https://frdtlab.com/field-note-future-of-ppc): The shift in PPC is in the data and infrastructure under the account, not inside it.
+- [Field note: PPC and SEO together: one search system](https://frdtlab.com/field-note-ppc-and-seo-together): Paid finds what converts, organic builds it, one ledger decides; AI Max now reads landing pages to match searches.
 - [Field note: How people search. How they trust. How they decide.](https://frdtlab.com/field-note-how-people-search): Machines shape discovery before people reach a brand; the case for a machine layer owner.
 - [Field note: Signal before consensus](https://frdtlab.com/field-note-signal-before-consensus): How marketing leaders read market signals: ten upstream signals, a signal loop, and a weekly rhythm.
 - [Field note: Fifty-seven things are marked urgent](https://frdtlab.com/field-note-fifty-seven-urgent): 130 live actions, 57 marked urgent: building an agentic operating layer for invisible labor.
