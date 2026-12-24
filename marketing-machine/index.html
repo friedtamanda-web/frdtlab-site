@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The AI-Powered Marketing Machine | FRDTLAB</title>
-  <meta name="description" content="Amanda Friedt’s upcoming hands-on course for growth marketers. Bring a real marketing decision and build a one-page test plan your team can run. Get notified when enrollment opens.">
+  <meta name="description" content="Amanda Friedt’s upcoming hands-on course for growth marketers. Bring a real marketing decision and build a one-page test plan your team can run. Join the waitlist to hear the dates first.">
   <link rel="canonical" href="https://frdtlab.com/marketing-machine/">
   <link rel="icon" href="https://frdtlab.com/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#141217">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FRDTLAB">
   <meta property="og:title" content="The AI-Powered Marketing Machine">
-  <meta property="og:description" content="Know where the next marketing dollar should go. Build a one-page test brief and get course launch updates.">
+  <meta property="og:description" content="Know where the next marketing dollar should go. Build a one-page test brief. Join the waitlist to hear the dates first.">
   <meta property="og:url" content="https://frdtlab.com/marketing-machine/">
   <meta property="og:image" content="https://frdtlab.com/marketing-machine/course-share.jpg">
   <meta property="og:image:width" content="1200">
@@ -56,8 +56,6 @@
     .button:hover { background:#ff80b4; }
     .button:disabled { opacity:.6; cursor:wait; }
     .fine { color:var(--muted); font-size:.77rem; margin-top:8px; }
-    #signup-status:not(:empty) { padding-top:8px; font-size:.9rem; color:var(--cream); }
-    #signup-status[data-error] { color:#ffabc8; }
     .band { border-block:1px solid var(--line); background:var(--panel); }
     .section { padding-block:clamp(50px,7vw,90px); }
     h2 { margin:12px 0 18px; font-size:clamp(2rem,4.3vw,3.65rem); letter-spacing:-.051em; }
@@ -113,27 +111,25 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="wrap mast">
     <a class="brand" href="https://frdtlab.com/" aria-label="FRDTLAB home">FRDT<span>LAB</span></a>
-    <nav aria-label="Course navigation"><a href="#takeaways">What you’ll build</a><a href="#test-brief">See an example</a><a href="#signup">Get launch updates</a></nav>
+    <nav aria-label="Course navigation"><a href="#takeaways">What you’ll build</a><a href="#test-brief">See an example</a><a href="#signup">Join the waitlist</a></nav>
   </div></header>
   <main id="main">
     <section class="wrap hero" aria-labelledby="course-title">
       <div>
-        <span class="eyebrow">Upcoming hands-on course · Amanda Friedt</span>
+        <span class="eyebrow">Hands-on course · Waitlist open · Amanda Friedt</span>
         <h1 id="course-title">The AI-Powered Marketing <span>Machine</span></h1>
         <p class="hero-promise">Know what to test next.</p>
-        <p class="lead">Start with the live session: <a href="/marketing-machine/live/">The Marketing Machine, Live, a 3-hour working session on Wed Jan 27</a>. The $149 seat comes off the full course.</p>
         <p class="lead">If you lead growth, SEO, or paid media, bring a decision you’re already facing. Should you spend more on ads or fix the landing page first? I’ll show you how to use AI to speed up the research, verify what you find, and turn it into <strong>a one-page test plan your team can run.</strong></p>
+        <p class="lead" style="margin-top:14px">It starts with a live working session. <a href="/marketing-machine/live/">See what happens in the room</a>.</p>
         <div class="signup" id="signup">
-          <form id="course-signup" method="post" hidden>
+          <form id="course-signup" method="post" data-kl-event="Marketing Machine Waitlist" data-kl-subscribe="UCA3NC" data-kl-thanks="You're on the list. When I set the next date, you'll hear before I post it anywhere.">
             <label for="course-email">Email address</label>
             <div class="signup-row">
               <input id="course-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" aria-describedby="signup-consent">
-              <button class="button" type="submit">Notify me when enrollment opens</button>
+              <button class="button" type="submit">Join the waitlist</button>
             </div>
-            <p class="fine" id="signup-consent">By subscribing, you agree to receive emails from FRDTLAB. Unsubscribe anytime. <a href="https://frdtlab.com/privacy.html">Privacy policy</a>.</p>
+            <p class="fine" id="signup-consent">You'll hear the dates and details before I post them anywhere. By joining, you agree to receive emails from FRDTLAB. Unsubscribe anytime. <a href="https://frdtlab.com/privacy.html">Privacy policy</a>.</p>
           </form>
-          <a id="newsletter-fallback" class="button" href="https://afrdtlab.substack.com/">Read the FRDTLAB newsletter</a>
-          <p id="signup-status" role="status" aria-live="polite"></p>
           <a class="sample-link" href="#test-brief">See a completed test plan ↓</a>
         </div>
       </div>
@@ -280,7 +276,7 @@
           </article>
       </div>
           </section>
-    <section class="band"><div class="wrap bottom"><h2>Get the course announcement</h2><a href="#signup" class="button">Notify me when enrollment opens</a></div></section>
+    <section class="band"><div class="wrap bottom"><h2>Hear the dates first</h2><a href="#signup" class="button">Join the waitlist</a></div></section>
     <section class="wrap section" aria-labelledby="workshop-heading">
       <h2 id="workshop-heading">Explore the SEO + PPC workshop</h2>
       <p>Try the 75-minute workshop exercise on combining paid and organic search data to choose one test.</p>
@@ -295,57 +291,49 @@
     function gtag() { window.dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-1CDWBM46D5');
-
-    (() => {
-      const fallback = document.querySelector('#newsletter-fallback');
-      fallback.addEventListener('click', () => gtag('event', 'course_newsletter_fallback_click'));
-
-      if (!window.fetch || !window.AbortSignal?.timeout) return;
-      const form = document.querySelector('#course-signup');
-      const emailInput = document.querySelector('#course-email');
-      const button = form.querySelector('button');
-      const status = document.querySelector('#signup-status');
-      form.hidden = false;
-      fallback.hidden = true;
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        if (button.disabled || !form.reportValidity()) return;
-        const email = emailInput.value.trim();
-        button.disabled = true;
-        gtag('event', 'course_signup_submit');
-        status.removeAttribute('data-error');
-        status.textContent = 'Submitting…';
-        fallback.hidden = true;
-        try {
-          const response = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=Twvzce', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/vnd.api+json', revision: '2026-10-15' },
-            signal: AbortSignal.timeout(12000),
-            body: JSON.stringify({
-              data: {
-                type: 'subscription',
-                attributes: {
-                  custom_source: 'FRDTLAB | AI-Powered Marketing Machine Course',
-                  profile: { data: { type: 'profile', attributes: { email } } }
-                },
-                relationships: { list: { data: { type: 'list', id: 'QYJzYY' } } }
-              }
-            })
-          });
-          if (response.status !== 202) throw new Error('Subscription request failed.');
-          status.textContent = 'Signup requested. If you receive a confirmation email, follow the link to finish.';
-          gtag('event', 'course_signup_requested');
-          form.reset();
-        } catch {
-          status.setAttribute('data-error', '');
-          status.textContent = 'We couldn’t confirm your signup. Try again or use the FRDTLAB newsletter link.';
-          fallback.hidden = false;
-        } finally {
-          button.disabled = false;
-        }
-      });
-    })();
   </script>
+  <script>/* kl-lead-handler v6: thanks people only after Klaviyo confirms it saved them. If nothing saves, the form keeps their answers and offers an email with the answers already written. This block is the same on every page with a form. Change it everywhere at once. */
+document.addEventListener('submit',function(e){
+  var f=e.target; if(!f||!f.getAttribute||!f.getAttribute('data-kl-event'))return;
+  e.preventDefault();
+  if(f.elements.company_website&&f.elements.company_website.value)return;
+  var p={}, get=function(k){ return f.getAttribute('data-kl-'+k)||''; };
+  new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_'&&k!=='company_website'&&v){ p[k]=p[k]?p[k]+', '+v:''+v; } });
+  var ev=get('event'), listId=get('subscribe'), file=get('fallback'), btn=f.querySelector('[type=submit],button');
+  if(f.nextElementSibling&&f.nextElementSibling.classList.contains('kl-status'))f.nextElementSibling.remove();
+  if(btn)btn.disabled=true;
+  function track(name,extra){ try{ if(window.gtag){ gtag('event',name,Object.assign({form_name:ev,send_to:'G-1CDWBM46D5'},extra||{})); } }catch(x){} }
+  function post(path,data){
+    function go(){ var o={method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:data})}; if(window.AbortSignal&&AbortSignal.timeout)o.signal=AbortSignal.timeout(12000);
+      return fetch('https://a.klaviyo.com/client/'+path+'?company_id=Twvzce',o).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return true; }); }
+    return go().catch(go).catch(function(err){ track('kl_save_failed',{step:path,error:String(err&&err.message||err)}); return false; });
+  }
+  function record(name,props){ return post('events',{type:'event',attributes:{properties:props,metric:{data:{type:'metric',attributes:{name:name}}},profile:{data:{type:'profile',attributes:{email:p.email,properties:props}}}}}); }
+  function note(text){ var m=document.createElement('p'); m.className='kl-status'; m.setAttribute('role','status'); m.style.cssText='font-size:1.05rem;line-height:1.6;margin-top:16px;color:'+(get('ink')||'inherit'); m.textContent=text; f.parentNode.insertBefore(m,f.nextSibling); return m; }
+  function link(m,href,text){ var a=document.createElement('a'); a.href=href; a.textContent=text; a.style.cssText='color:inherit;font-weight:600;text-decoration:underline'; m.appendChild(document.createTextNode(' ')); m.appendChild(a); return a; }
+  function download(m){ var a=link(m,file,'Download it here (PDF).'); a.setAttribute('download',''); a.addEventListener('click',function(){ track('file_download',{file_name:file}); }); }
+  Promise.all([
+    record('New Lead',Object.assign({form:ev,brand:'FRDTLAB'},p)),
+    listId?post('subscriptions',{type:'subscription',attributes:{custom_source:ev,profile:{data:{type:'profile',attributes:{email:p.email}}}},relationships:{list:{data:{type:'list',id:listId}}}}):false,
+    record(ev,p)
+  ]).then(function(ok){
+    var m;
+    if(ok[0]||ok[1]){
+      track('generate_lead',{event_category:'form',event_label:ev});
+      try{ if(window.klaviyo)window.klaviyo.push(['identify',{'$email':p.email}]); }catch(x){}
+      m=note(get('thanks')||'Thank you, we got it. We will be in touch.');
+      if(file&&(get('always-link')||!ok[2]||(listId&&!ok[1])))download(m);
+      if(get('more-href'))link(m,get('more-href'),get('more-text'));
+      f.style.display='none';
+      return;
+    }
+    if(btn)btn.disabled=false;
+    m=note('That didn\u2019t go through, and I don\u2019t want to miss you. An ad blocker can cause this. Your answers are still here, so you can try again.');
+    var body=Object.keys(p).map(function(k){ var t=k.replace(/_/g,' '); return t.charAt(0).toUpperCase()+t.slice(1)+': '+p[k]; }).join('\n');
+    link(m,'mailto:hello@frdtlab.com?subject='+encodeURIComponent(ev)+'&body='+encodeURIComponent(body),'Or email it to me.');
+    if(file)download(m);
+  });
+});</script>
 </body>
 </html>
 
