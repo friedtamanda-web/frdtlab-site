@@ -275,7 +275,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:80px 0 4
 <section class="sec" style="border-top:1px solid var(--line)"><div class="wrap">
   <div class="sec-head"><div class="eyebrow">Workshop</div><h2>Want to set it up live, with your own library?</h2></div>
   <p style="max-width:60ch;color:var(--body-text)">A hands-on DAM Agent workshop is coming: tagging and organizing by brand and project, rights tracking, and a library your team keeps up without you. Join the list and you hear first.</p>
-  <form data-kl-event="DAM Workshop Waitlist" data-kl-subscribe="XFixN7" style="max-width:520px;margin-top:18px;display:flex;flex-direction:column;gap:10px">
+  <form data-kl-event="DAM Workshop Waitlist" data-kl-thanks="Thank you, we got it. We will be in touch." data-kl-subscribe="XFixN7" style="max-width:520px;margin-top:18px;display:flex;flex-direction:column;gap:10px">
     <label for="dam-ws-email" style="color:var(--white);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase">Email address (required)</label>
     <input id="dam-ws-email" name="email" type="email" autocomplete="email" required aria-describedby="dam-ws-err" style="padding:13px 14px;border-radius:8px;border:1px solid var(--steel);background:var(--panel);color:var(--white);font-size:1rem">
     <p id="dam-ws-err" role="alert" aria-live="polite" style="color:var(--ivory);font-size:.92rem;min-height:1.2em"></p>
@@ -333,19 +333,47 @@ const nl=document.getElementById('navLinks'),mb=document.getElementById('menuBtn
 mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
 </script>
-<script>/* kl-lead-handler */
+<script>/* kl-lead-handler v6: thanks people only after Klaviyo confirms it saved them. If nothing saves, the form keeps their answers and offers an email with the answers already written. This block is the same on every page with a form. Change it everywhere at once. */
 document.addEventListener('submit',function(e){
   var f=e.target; if(!f||!f.getAttribute||!f.getAttribute('data-kl-event'))return;
   e.preventDefault();
-  var fd=new FormData(f),p={};
-  fd.forEach(function(v,k){ if(k.charAt(0)!=='_'&&v){ p[k]=p[k]?p[k]+', '+v:''+v; } });
-  var email=p.email||p.Email||'';
-  try{ (function(n0,pr0){ /* send events with the typed email so they can't land on an earlier visitor's profile */ function send(n,pr){ if(!email){ if(window.klaviyo){window.klaviyo.push(['track',n,pr]);} return; } fetch('https://a.klaviyo.com/client/events?company_id=Twvzce',{method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:pr,metric:{data:{type:'metric',attributes:{name:n}}},profile:{data:{type:'profile',attributes:{email:email,properties:pr}}}}}})}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); }).catch(function(){ if(window.klaviyo){ window.klaviyo.push(['identify',Object.assign({'$email':email},p)]); window.klaviyo.push(['track',n,pr]); } }); } send(n0,pr0); send('New Lead',Object.assign({form:n0,brand:'FRDTLAB'},pr0)); if(email&&window.klaviyo){ window.klaviyo.push(['identify',{'$email':email}]); } })(f.getAttribute('data-kl-event'),p); }catch(err){}
-  try{ var ls=f.getAttribute('data-kl-subscribe'); if(ls&&email){ fetch('https://a.klaviyo.com/client/subscriptions?company_id=Twvzce',{method:'POST',keepalive:true,headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:f.getAttribute('data-kl-event'),profile:{data:{type:'profile',attributes:{email:email}}}},relationships:{list:{data:{type:'list',id:ls}}}}})}).catch(function(){}); } }catch(err){}
-  try{ if(window.gtag){ gtag('event','generate_lead',{event_category:'form',event_label:f.getAttribute('data-kl-event'),form_name:f.getAttribute('data-kl-event'),send_to:'G-1CDWBM46D5'}); } }catch(err){}
-  var msg=document.createElement('p'); msg.className='form-note'; msg.style.cssText='font-size:1.05rem;margin-top:8px'; msg.textContent='Thank you, we got it. We will be in touch.';
-  f.parentNode.insertBefore(msg,f.nextSibling); f.style.display='none';
-});
-</script>
+  if(f.elements.company_website&&f.elements.company_website.value)return;
+  var p={}, get=function(k){ return f.getAttribute('data-kl-'+k)||''; };
+  new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_'&&k!=='company_website'&&v){ p[k]=p[k]?p[k]+', '+v:''+v; } });
+  var ev=get('event'), listId=get('subscribe'), file=get('fallback'), btn=f.querySelector('[type=submit],button');
+  if(f.nextElementSibling&&f.nextElementSibling.classList.contains('kl-status'))f.nextElementSibling.remove();
+  if(btn)btn.disabled=true;
+  function track(name,extra){ try{ if(window.gtag){ gtag('event',name,Object.assign({form_name:ev,send_to:'G-1CDWBM46D5'},extra||{})); } }catch(x){} }
+  function post(path,data){
+    function go(){ var o={method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:data})}; if(window.AbortSignal&&AbortSignal.timeout)o.signal=AbortSignal.timeout(12000);
+      return fetch('https://a.klaviyo.com/client/'+path+'?company_id=Twvzce',o).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return true; }); }
+    return go().catch(go).catch(function(err){ track('kl_save_failed',{step:path,error:String(err&&err.message||err)}); return false; });
+  }
+  function record(name,props){ return post('events',{type:'event',attributes:{properties:props,metric:{data:{type:'metric',attributes:{name:name}}},profile:{data:{type:'profile',attributes:{email:p.email,properties:props}}}}}); }
+  function note(text){ var m=document.createElement('p'); m.className='kl-status'; m.setAttribute('role','status'); m.style.cssText='font-size:1.05rem;line-height:1.6;margin-top:16px;color:'+(get('ink')||'inherit'); m.textContent=text; f.parentNode.insertBefore(m,f.nextSibling); return m; }
+  function link(m,href,text){ var a=document.createElement('a'); a.href=href; a.textContent=text; a.style.cssText='color:inherit;font-weight:600;text-decoration:underline'; m.appendChild(document.createTextNode(' ')); m.appendChild(a); return a; }
+  function download(m){ var a=link(m,file,'Download it here (PDF).'); a.setAttribute('download',''); a.addEventListener('click',function(){ track('file_download',{file_name:file}); }); }
+  Promise.all([
+    record('New Lead',Object.assign({form:ev,brand:'FRDTLAB'},p)),
+    listId?post('subscriptions',{type:'subscription',attributes:{custom_source:ev,profile:{data:{type:'profile',attributes:{email:p.email}}}},relationships:{list:{data:{type:'list',id:listId}}}}):false,
+    record(ev,p)
+  ]).then(function(ok){
+    var m;
+    if(ok[0]||ok[1]){
+      track('generate_lead',{event_category:'form',event_label:ev});
+      try{ if(window.klaviyo)window.klaviyo.push(['identify',{'$email':p.email}]); }catch(x){}
+      m=note(get('thanks')||'Thank you, we got it. We will be in touch.');
+      if(file&&(get('always-link')||!ok[2]||(listId&&!ok[1])))download(m);
+      if(get('more-href'))link(m,get('more-href'),get('more-text'));
+      f.style.display='none';
+      return;
+    }
+    if(btn)btn.disabled=false;
+    m=note('That didn\u2019t go through, and I don\u2019t want to miss you. An ad blocker can cause this. Your answers are still here, so you can try again.');
+    var body=Object.keys(p).map(function(k){ var t=k.replace(/_/g,' '); return t.charAt(0).toUpperCase()+t.slice(1)+': '+p[k]; }).join('\n');
+    link(m,'mailto:hello@frdtlab.com?subject='+encodeURIComponent(ev)+'&body='+encodeURIComponent(body),'Or email it to me.');
+    if(file)download(m);
+  });
+});</script>
 </body>
 </html>
