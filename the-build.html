@@ -166,28 +166,29 @@ const nl=document.getElementById('navLinks'),mb=document.getElementById('menuBtn
 mb.addEventListener('click',()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
 </script>
-<script>/* kl-lead-handler v4: records the lead in Klaviyo and GA, joins the list, and shows the download right away when data-kl-always-link is set. */
+<script>/* kl-lead-handler v5: thanks the applicant only after Klaviyo confirms it saved the lead. If the save fails, the form stays filled in and offers an email with the answers already written. */
 document.addEventListener('submit',function(e){
   var f=e.target; if(!f||!f.getAttribute||!f.getAttribute('data-kl-event'))return;
   e.preventDefault();
   if(f.company_website&&f.company_website.value)return;
-  var fd=new FormData(f),p={};
-  fd.forEach(function(v,k){ if(k.charAt(0)!=='_'&&k!=='company_website'&&v){ p[k]=p[k]?p[k]+', '+v:''+v; } });
-  var email=p.email||'', ev=f.getAttribute('data-kl-event');
-  var listId=f.getAttribute('data-kl-subscribe'), btn=f.querySelector('button,[type=submit]'), fb=f.getAttribute('data-kl-fallback');
-  function link(m,label){ if(!fb)return; m.appendChild(document.createTextNode(' ')); var a=document.createElement('a'); a.href=fb; a.textContent=label; a.setAttribute('download',''); a.addEventListener('click',function(){ try{ if(window.gtag){ gtag('event','file_download',{file_name:fb,form_name:ev,send_to:'G-1CDWBM46D5'}); } }catch(x){} }); m.appendChild(a); }
-  function done(failed){
-    try{ (function(n0,pr0){ /* send events with the typed email so they can't land on an earlier visitor's profile */ function send(n,pr){ if(!email){ if(window.klaviyo){window.klaviyo.push(['track',n,pr]);} return; } fetch('https://a.klaviyo.com/client/events?company_id=Twvzce',{method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:pr,metric:{data:{type:'metric',attributes:{name:n}}},profile:{data:{type:'profile',attributes:{email:email,properties:pr}}}}}})}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); }).catch(function(){ if(window.klaviyo){ window.klaviyo.push(['identify',Object.assign({'$email':email},p)]); window.klaviyo.push(['track',n,pr]); } }); } send(n0,pr0); send('New Lead',Object.assign({form:n0,brand:'FRDTLAB'},pr0)); if(email&&window.klaviyo){ window.klaviyo.push(['identify',{'$email':email}]); } })(ev,p); }catch(err){}
-    try{ if(window.gtag){ gtag('event','generate_lead',{event_category:'form',event_label:ev,form_name:ev,send_to:'G-1CDWBM46D5'}); if(failed){ gtag('event','kl_subscribe_failed',{form_name:ev,error:String(failed),send_to:'G-1CDWBM46D5'}); } } }catch(err){}
-    var m=document.createElement('p'); m.className='form-note'; m.setAttribute('role','status'); m.style.cssText='font-size:1.05rem;margin-top:8px'; m.textContent=f.getAttribute('data-kl-thanks')||'Thank you, we got it.';
-    if(failed||f.getAttribute('data-kl-always-link')){ link(m,'Download the one-pager (PDF).'); }
-    f.parentNode.insertBefore(m,f.nextSibling); f.style.display='none';
-  }
-  if(!listId||!email){ done(); return; }
+  var p={}, ev=f.getAttribute('data-kl-event'), btn=f.querySelector('[type=submit]');
+  new FormData(f).forEach(function(v,k){ if(k!=='company_website'&&v){ p[k]=''+v; } });
+  var old=document.getElementById('app-status'); if(old)old.remove();
   if(btn)btn.disabled=true;
-  fetch('https://a.klaviyo.com/client/subscriptions?company_id=Twvzce',{method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:ev,profile:{data:{type:'profile',attributes:{email:email}}}},relationships:{list:{data:{type:'list',id:listId}}}}})})
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); done(); })
-    .catch(function(err){ done((err&&err.message)||'error'); });
+  function track(name,extra){ try{ if(window.gtag){ gtag('event',name,Object.assign({form_name:ev,send_to:'G-1CDWBM46D5'},extra||{})); } }catch(x){} }
+  function send(n,pr){ return fetch('https://a.klaviyo.com/client/events?company_id=Twvzce',{method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:pr,metric:{data:{type:'metric',attributes:{name:n}}},profile:{data:{type:'profile',attributes:{email:p.email,properties:pr}}}}}})}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); }); }
+  function note(text){ var m=document.createElement('p'); m.id='app-status'; m.setAttribute('role','status'); m.style.cssText='font-size:1.05rem;margin-top:18px'; m.textContent=text; f.parentNode.insertBefore(m,f.nextSibling); return m; }
+  send('New Lead',Object.assign({form:ev,brand:'FRDTLAB'},p)).then(function(){
+    send(ev,p).catch(function(){});
+    track('generate_lead',{event_category:'form',event_label:ev});
+    note(f.getAttribute('data-kl-thanks')); f.style.display='none';
+  }).catch(function(err){
+    if(btn)btn.disabled=false;
+    track('lead_save_failed',{error:String(err&&err.message||err)});
+    var body=Object.keys(p).map(function(k){ return k.charAt(0).toUpperCase()+k.slice(1)+': '+p[k]; }).join('\n');
+    var m=note('That didn\u2019t go through, and I don\u2019t want to miss you. An ad blocker can cause this. Your answers are still here, so you can try again or ');
+    var a=document.createElement('a'); a.className='lnk'; a.href='mailto:hello@frdtlab.com?subject='+encodeURIComponent('The Build application')+'&body='+encodeURIComponent(body); a.textContent='email them to me'; m.appendChild(a); m.appendChild(document.createTextNode('.'));
+  });
 });
 </script>
 </body></html>
