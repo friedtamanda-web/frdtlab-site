@@ -59,7 +59,6 @@
 - [Lead-Gen Operator Kit](https://frdtlab.com/lead-gen-operator-kit): Six AI skills for running ads for a lead-gen service business (search terms, ads, landing page, cost per booked job, customer language). Claude, Gemini and ChatGPT. $79, instant download.
 - [GEO Playbook](https://frdtlab.com/geo-playbook): $97. How to get recommended by ChatGPT, Perplexity, and Google AI: the confidence engine, the 7 levers, and a 30-day plan.
 - [Small Business AI Starter Kit](https://frdtlab.com/starter-kit): $97. The five AI systems a small business should set up first, with the prompts and SOPs to run them.
-- [Full-Stack AI Bundle](https://frdtlab.com/shop): $197 (was $243). The Prompt Pack, the GEO Playbook, and the Starter Kit.
 - [DAM Agent](https://frdtlab.com/dam-agent): A Claude skill, from $49. Names every photo, video, and clip once and tracks sponsor and UGC rights.
 - [Build What's Next. Stay Human. (Mini Field Guide)](https://frdtlab.com/shop): $9. 65 pages: a prelude and nine chapters on marketing and leadership.
 - [DAM Agent](https://frdtlab.com/dam-agent): a Claude skill for creators and marketing teams that names every asset to one grammar, tracks usage rights with expiry dates, and traces each clip to its source. Creator edition $49, Team edition $249, instant download.
