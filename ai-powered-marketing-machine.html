@@ -152,8 +152,22 @@
     <p>Start with the free AI Visibility Scorecard, or bring me in to map and rebuild the system.</p>
     <a class="btn" href="/scorecard">Take the free scorecard →</a>
     <a class="btn ghost" href="/work-with-me">Work with me</a>
+    <p style="margin:22px auto 0">This is also a hands-on course. <a href="/marketing-machine/#signup" style="color:#F6F4F2;font-weight:600;text-decoration:underline;text-underline-offset:3px">Join the waitlist &rarr;</a></p>
   </div>
 </div></article>
+<!-- field-notes-signup: same block on every article. Change it everywhere at once. -->
+<style>#field-notes{background:#111114;color:#F6F4F2;padding:52px 24px;text-align:center;border-top:1px solid #26272e}#field-notes .fn-in{max-width:600px;margin:0 auto}#field-notes h2{color:#F6F4F2;font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.15;margin:0 0 10px;max-width:none}#field-notes p{color:#B9B7BD;font-size:1rem;line-height:1.6;margin:0 auto;max-width:48ch}#field-notes form{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}#field-notes input[type=email]{flex:1 1 240px;min-width:0;min-height:52px;padding:0 16px;font:inherit;font-size:1rem;color:#F6F4F2;background:#0B0B0C;border:1px solid #6b6c76;border-radius:2px}#field-notes input[type=email]:focus{outline:2px solid #E84393;outline-offset:2px}#field-notes button{flex:0 1 auto;min-height:52px;padding:0 26px;font:inherit;font-size:1rem;font-weight:700;color:#0B0B0C;background:#E84393;border:0;border-radius:2px;cursor:pointer}#field-notes button:hover,#field-notes button:focus-visible{background:#F6F4F2}#field-notes .fn-fine{font-size:.85rem;margin-top:14px}#field-notes .fn-fine a{color:#F6F4F2;text-decoration:underline}@media(max-width:480px){#field-notes button{flex:1 1 100%}}</style>
+<section id="field-notes" aria-labelledby="fn-title"><div class="fn-in">
+<h2 id="fn-title">Get the next field note by email.</h2>
+<p>What I'm testing in search, AI and marketing systems, and what it changed.</p>
+<form data-kl-event="Field Notes Signup" data-kl-subscribe="QYJzYY" data-kl-ink="#F6F4F2" data-kl-thanks="You're on the list. The next field note will come to your inbox.">
+<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@email.com" aria-label="Email address" aria-describedby="fn-fine">
+<input type="hidden" name="source_page" value="ai-powered-marketing-machine">
+<button type="submit">Send me the next one</button>
+</form>
+<p class="fn-fine" id="fn-fine">By signing up, you agree to receive emails from FRDTLAB. Unsubscribe anytime. <a href="/privacy.html">Privacy policy</a>.</p>
+</div></section>
+
 
 </div>
 <footer id="footer">
@@ -184,4 +198,46 @@
 </div>
 <p class="foot-disclose" style="margin:1.5rem auto 0;max-width:1200px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font-size:.78rem;line-height:1.5;opacity:.72">Some links on this site are affiliate links. If you buy through one, I may earn a commission at no extra cost to you.</p>
 </footer>
+<script>/* kl-lead-handler v6: thanks people only after Klaviyo confirms it saved them. If nothing saves, the form keeps their answers and offers an email with the answers already written. This block is the same on every page with a form. Change it everywhere at once. */
+document.addEventListener('submit',function(e){
+  var f=e.target; if(!f||!f.getAttribute||!f.getAttribute('data-kl-event'))return;
+  e.preventDefault();
+  if(f.elements.company_website&&f.elements.company_website.value)return;
+  var p={}, get=function(k){ return f.getAttribute('data-kl-'+k)||''; };
+  new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_'&&k!=='company_website'&&v){ p[k]=p[k]?p[k]+', '+v:''+v; } });
+  var ev=get('event'), listId=get('subscribe'), file=get('fallback'), btn=f.querySelector('[type=submit],button');
+  if(f.nextElementSibling&&f.nextElementSibling.classList.contains('kl-status'))f.nextElementSibling.remove();
+  if(btn)btn.disabled=true;
+  function track(name,extra){ try{ if(window.gtag){ gtag('event',name,Object.assign({form_name:ev,send_to:'G-1CDWBM46D5'},extra||{})); } }catch(x){} }
+  function post(path,data){
+    function go(){ var o={method:'POST',headers:{'Content-Type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:data})}; if(window.AbortSignal&&AbortSignal.timeout)o.signal=AbortSignal.timeout(12000);
+      return fetch('https://a.klaviyo.com/client/'+path+'?company_id=Twvzce',o).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return true; }); }
+    return go().catch(go).catch(function(err){ track('kl_save_failed',{step:path,error:String(err&&err.message||err)}); return false; });
+  }
+  function record(name,props){ return post('events',{type:'event',attributes:{properties:props,metric:{data:{type:'metric',attributes:{name:name}}},profile:{data:{type:'profile',attributes:{email:p.email,properties:props}}}}}); }
+  function note(text){ var m=document.createElement('p'); m.className='kl-status'; m.setAttribute('role','status'); m.style.cssText='font-size:1.05rem;line-height:1.6;margin-top:16px;color:'+(get('ink')||'inherit'); m.textContent=text; f.parentNode.insertBefore(m,f.nextSibling); return m; }
+  function link(m,href,text){ var a=document.createElement('a'); a.href=href; a.textContent=text; a.style.cssText='color:inherit;font-weight:600;text-decoration:underline'; m.appendChild(document.createTextNode(' ')); m.appendChild(a); return a; }
+  function download(m){ var a=link(m,file,'Download it here (PDF).'); a.setAttribute('download',''); a.addEventListener('click',function(){ track('file_download',{file_name:file}); }); }
+  Promise.all([
+    record('New Lead',Object.assign({form:ev,brand:'FRDTLAB'},p)),
+    listId?post('subscriptions',{type:'subscription',attributes:{custom_source:ev,profile:{data:{type:'profile',attributes:{email:p.email}}}},relationships:{list:{data:{type:'list',id:listId}}}}):false,
+    record(ev,p)
+  ]).then(function(ok){
+    var m;
+    if(ok[0]||ok[1]){
+      track('generate_lead',{event_category:'form',event_label:ev});
+      try{ if(window.klaviyo)window.klaviyo.push(['identify',{'$email':p.email}]); }catch(x){}
+      m=note(get('thanks')||'Thank you, we got it. We will be in touch.');
+      if(file&&(get('always-link')||!ok[2]||(listId&&!ok[1])))download(m);
+      if(get('more-href'))link(m,get('more-href'),get('more-text'));
+      f.style.display='none';
+      return;
+    }
+    if(btn)btn.disabled=false;
+    m=note('That didn\u2019t go through, and I don\u2019t want to miss you. An ad blocker can cause this. Your answers are still here, so you can try again.');
+    var body=Object.keys(p).map(function(k){ var t=k.replace(/_/g,' '); return t.charAt(0).toUpperCase()+t.slice(1)+': '+p[k]; }).join('\n');
+    link(m,'mailto:hello@frdtlab.com?subject='+encodeURIComponent(ev)+'&body='+encodeURIComponent(body),'Or email it to me.');
+    if(file)download(m);
+  });
+});</script>
 </body></html>
