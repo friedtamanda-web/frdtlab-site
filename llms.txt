@@ -15,7 +15,7 @@
 - [Infrastructure Era Marketing guide](https://frdtlab.com/guide): The practitioner's guide for SEO and PPC pros: one six-layer system for getting found in the AI search era.
 - [Analytics Coverage Calculator](https://frdtlab.com/analytics-coverage-calculator): Free tool. Compare analytics-reported revenue with actual revenue to see what share your tracking sees.
 - [Sample report](https://frdtlab.com/sample-report): Illustrative FRDTLAB monthly report: lane scoreboard, data currency box, platform watch.
-- [Sample AI Visibility Audit](https://frdtlab.com/sample-audit): Free 14-slide sample audit for a made-up company, sent for an email address.
+- [Sample AI Visibility Audit](https://frdtlab.com/sample-audit): Free 17-page sample audit for a made-up company, sent for an email address.
 - [Case study: marketplace returns](https://frdtlab.com/case-study-amazon-returns): Anonymized. Fitment copy cut one listing's return rate from 12.96% to 3.13%; an untouched control rose 1.96 pts.
 - [Field note: Marketing through the system](https://frdtlab.com/field-note-marketing-through-the-system): The six-stage AI operating layer explained in PPC and SEO terms.
 - [Field note: Agentic marketing explained: how AI agents actually work](https://frdtlab.com/agentic-marketing): AI agents that pursue a goal inside limits you set: the loop, the jobs, and a supervised first pilot.
