@@ -405,8 +405,8 @@ var FRDT = (function () {
     }).join("");
     var head = document.getElementById("bdHead"), sub = document.getElementById("bdSub"), cta = document.getElementById("ctaBlock");
     var u = "?utm_source=scorecard&utm_medium=result&utm_campaign=scorecard_";
-    var AUDIT = "https://buy.stripe.com/dRm6oH5LV5eD9AmafP1Nu0d", AUDIT_COMP = "https://buy.stripe.com/9B66oHeir0Yn9Am2Nn1Nu0e";
-    var auditBlock = function (t){ return '<h3>The AI Visibility Audit</h3><p>Want it done for you? See exactly how ChatGPT, Perplexity, Gemini, and Google AI answers treat your brand, scored and prioritized. Fixed price, one-week turnaround.</p><a class="btn-primary" href="'+AUDIT+u+t+'" style="margin:0 6px 8px">Buy the Audit, $497</a><a class="btn-ghost" href="/ai-visibility-audit'+u+t+'">See what&rsquo;s inside</a>'; };
+    var AUDIT = "https://buy.stripe.com/3cI14n8Y7fThh2O87H1Nu0k";
+    var auditBlock = function (t){ return '<h3>The AI Visibility Audit</h3><p>Want it done for you? See exactly how ChatGPT, Perplexity, Gemini, and Google AI answers treat your brand, scored and prioritized. Fixed price, one-week turnaround.</p><a class="btn-primary" href="'+AUDIT+u+t+'" style="margin:0 6px 8px">Buy the Audit, $1,500</a><a class="btn-ghost" href="/ai-visibility-audit'+u+t+'">See what&rsquo;s inside</a>'; };
     if (tier === "invisible"){
       var names = (firstTwo.length ? firstTwo : ord.slice(0, 2)).map(function (i){ return QUESTIONS[i].lever.toLowerCase(); });
       head.textContent = "The 7 levers, in the order that matters";
@@ -419,7 +419,7 @@ var FRDT = (function () {
     } else {
       head.textContent = "You're in rare air, here's the edge most miss";
       sub.textContent = "The levers everyone talks about are handled. The frontier move is upstream of tactics: building authority the machines treat as a source, not just a result, so your point of view becomes the reference answer in your category.";
-      cta.innerHTML = '<h3>The Audit, with competitor benchmarking</h3><p>See exactly how ChatGPT, Perplexity, Gemini, and Google AI answers treat your brand and your closest competitors, scored and prioritized. One-week turnaround.</p><a class="btn-primary" href="'+AUDIT_COMP+u+'signalstrong" style="margin:0 6px 8px">Buy the Audit + Competitive, $1,250</a><p class="cta-alt">If the next move is structural, <a href="/work-with-me'+u+'signalstrong">tell me what you&rsquo;re building</a>.</p>';
+      cta.innerHTML = '<h3>The AI Visibility Audit</h3><p>See exactly how ChatGPT, Perplexity, Gemini, and Google AI answers treat your brand and your closest competitors, scored and prioritized. One-week turnaround.</p><a class="btn-primary" href="'+AUDIT+u+'signalstrong" style="margin:0 6px 8px">Buy the Audit, $1,500</a><p class="cta-alt">If the next move is structural, <a href="/work-with-me'+u+'signalstrong">tell me what you&rsquo;re building</a>.</p>';
     }
   }
   function startCompetitor(){
@@ -457,7 +457,7 @@ var FRDT = (function () {
       '<p class="bd-sub">' + (leads ? 'They lead on ' + leads + ' of 7 levers. These are guesses, so treat it as a map of where to look.' : 'By your answers, they don&rsquo;t lead on any lever. These are guesses, so treat it as a map of where to look.') + '</p>'+
       '<div class="cmp-scores"><div><span>You</span><b>'+selfScore+'</b></div><div><span>Them</span><b>'+score+'</b></div></div>'+
       '<div style="overflow-x:auto"><table class="cmp-table"><thead><tr><th>Lever</th><th>You</th><th>Them</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-      '<div class="cta"><h3>See it measured, not guessed</h3><p>The Audit with competitor benchmarking runs your buyers&rsquo; questions across the four major answer engines for you and your closest competitors, scored and prioritized.</p><a class="btn-primary" href="https://buy.stripe.com/9B66oHeir0Yn9Am2Nn1Nu0e'+u+'">Buy the Audit + Competitive, $1,250</a></div>';
+      '<div class="cta"><h3>See it measured, not guessed</h3><p>The Audit runs your buyers&rsquo; questions across the four major answer engines for you and your closest competitors, scored and prioritized.</p><a class="btn-primary" href="https://buy.stripe.com/3cI14n8Y7fThh2O87H1Nu0k'+u+'">Buy the Audit, $1,500</a></div>';
     box.style.display = "block";
     document.getElementById("compStart").querySelector("h3").textContent = "Score another competitor";
     try{ gtag("event", "scorecard_competitor_done", { tier: selfTier }); }catch(e){}
